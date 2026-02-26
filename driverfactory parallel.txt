@@ -1,0 +1,128 @@
+package Utility;
+
+import org.openqa.selenium.Alert;
+import org.openqa.selenium.By;
+import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+import org.openqa.selenium.support.ui.ExpectedCondition;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import Config.DriverConfiguration;
+
+public class ReusableFunction {
+	private static WebDriver driver = DriverConfiguration.getDriver("browser");
+	private static WebDriverWait wait;
+	private static Actions action = new Actions(driver);
+	  public static void click(WebElement element) {
+	        
+	        element.click();
+	    }
+	public static void setText(WebElement element, String text) {
+
+		element.sendKeys(text);
+	}
+	public static String getText(WebElement element) {
+		return element.getText();
+	}
+	public static void WaitUtils(WebDriver driver) {
+		 // wait = new WebDriverWait(driver, 10);
+	}
+	public static void waitForElementToBeClickable(WebDriverWait wait, WebElement element) {
+		wait.until(ExpectedConditions.elementToBeClickable((By)element));
+	}
+	public static void waitForElementToBeVisible(WebElement element) {
+		wait.until(ExpectedConditions.visibilityOfElementLocated((By) element));
+		
+	}
+	public static void waitForCondition(ExpectedCondition<?> condition) {
+		wait.until(condition);
+	}
+	
+	 public static void jsClick(WebElement element) {
+		 JavascriptExecutor executor = (JavascriptExecutor) driver;
+		 executor.executeScript("argument[0].click;", element);
+		
+	 }
+     public static void jsSendkeys(WebElement element,String text) {
+    	 JavascriptExecutor executor = (JavascriptExecutor)driver;
+    	 executor.executeScript("argument[0].value = '"+text+"';", element);
+     }
+     
+     public static void scrollDown() {
+    	    JavascriptExecutor executor = (JavascriptExecutor) driver;
+    	    executor.executeScript("window.scrollBy(0, 500);");  
+    	}
+     public static void scrollUp() {
+    	    JavascriptExecutor executor = (JavascriptExecutor) driver;
+    	    executor.executeScript("window.scrollBy(0, -500);"); 
+    	}
+     public static void scrollToElement(WebElement element) {
+    	    JavascriptExecutor executor = (JavascriptExecutor) driver;
+    	    executor.executeScript("arguments[0].scrollIntoView(true);", element);
+    	}
+     public static String getAttribute(WebElement element, String attributeName) {
+    	    return element.getAttribute(attributeName);
+    	}
+     public static void selectByVisibleText(By element,String text) {
+    	 WebElement dropdownelement = driver.findElement(element);
+    	 Select select = new Select(dropdownelement);
+    	 select.selectByVisibleText(text);
+    	 
+     }
+     public static void selectByValue(By element,String text) {
+    	 WebElement dropdownelement = driver.findElement(element);
+    	 Select select = new Select(dropdownelement);
+    	 select.selectByValue(text);
+     }
+     public static void selectByindex(By locator, int index) {
+    	 WebElement dropdownelement = driver.findElement(locator);
+    	 Select select = new Select(dropdownelement);
+    	 select.selectByIndex(index);
+     }
+     public static void doubleClick(WebElement element) {
+    	 action.doubleClick(element).build().perform();
+     }
+     public static void rightClick(WebElement element) {
+    	 action.contextClick(element).build().perform();
+     }
+     public static void mousehover(WebElement element) {
+    	 action.moveToElement(element).build().perform();
+     } 
+     public static void draganddrop(WebElement source, WebElement target) {
+    	 action.dragAndDrop(source, target).build().perform();
+     }
+     public static void pressEnterKey(WebElement element) {
+    	 action.sendKeys(element,Keys.ENTER);
+     }
+     public static void pressTabKey(WebElement element) {
+    	 action.sendKeys(element,Keys.TAB);
+     }
+     public static void waitforelement() {
+    	 try {
+			Thread.sleep(2000);
+		} catch (InterruptedException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+     }
+     public static void handleAlert(WebDriver driver) {
+    	 Alert al =driver.switchTo().alert();
+    	 al.accept();
+     }
+     public static void typeAheadSearch(WebElement inputField, String searchText, WebElement resultField) {
+    
+         setText(inputField, searchText);
+         
+          waitforelement();
+         
+          mousehover(resultField);
+        
+         click(resultField);
+     }
+    
+}
